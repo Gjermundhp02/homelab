@@ -30,9 +30,9 @@ spec:
       dataStorage:
         enabled: true
       # Web UI at https://openbao.hpedersen.no — TLS comes from Traefik's
-      # default wildcard cert (cluster/ingress/tlsstore.yaml), and external-dns
-      # points the record at compute's Tailscale IP (--default-targets), so
-      # it's only reachable on the tailnet.
+      # default wildcard cert (cluster/ingress/tlsstore.yaml), and the DNS
+      # record points at compute's Tailscale IP (cluster/ingress/traefik-config.yaml),
+      # so it's only reachable on the tailnet.
       ingress:
         enabled: true
         ingressClassName: traefik

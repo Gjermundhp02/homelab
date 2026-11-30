@@ -1,6 +1,9 @@
 # Overrides values of k3s's bundled Traefik chart (v39 / Traefik v3) —
 # k3s's helm-controller merges this into its own "traefik" HelmChart.
-# Redirects all plain-HTTP requests to HTTPS.
+# - Redirects all plain-HTTP requests to HTTPS.
+# - Publishes compute's Tailscale IP as every Ingress's status address
+#   (instead of ServiceLB's LAN IPs), which is what external-dns then uses
+#   for the A records — no per-Ingress target annotation needed.
 apiVersion: helm.cattle.io/v1
 kind: HelmChartConfig
 metadata:
@@ -8,6 +11,12 @@ metadata:
   namespace: kube-system
 spec:
   valuesContent: |-
+    providers:
+      kubernetesIngress:
+        publishedService:
+          enabled: false
+    additionalArguments:
+      - --providers.kubernetesingress.ingressendpoint.ip=100.117.83.4
     ports:
       web:
         redirections:
