@@ -1,8 +1,8 @@
 # Manages Cloudflare DNS from in-cluster Ingress hosts (k3s-test, authentik).
 # Only the `ingress` source is enabled — it won't touch plain Services.
-# Each managed Ingress carries an `external-dns.kubernetes.io/target`
-# annotation pointing at compute's Tailscale IP, since Traefik's ServiceLB
-# would otherwise report compute's LAN IP as the Ingress address.
+# --default-targets points every record at compute's Tailscale IP, since
+# Traefik's ServiceLB would otherwise report the nodes' LAN IPs as the
+# Ingress address. No per-Ingress target annotation needed.
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
@@ -33,3 +33,5 @@ spec:
     txtOwnerId: homelab-k3s
     domainFilters:
       - hpedersen.no
+    extraArgs:
+      - --default-targets=100.117.83.4 # compute's Tailscale IP
