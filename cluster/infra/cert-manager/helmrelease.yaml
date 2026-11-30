@@ -1,0 +1,26 @@
+# Issues the wildcard *.hpedersen.no certificate Traefik serves by default
+# (see cluster/ingress/). The ClusterIssuer/Certificate themselves live in
+# cluster/ingress, not here, for the same CRD dry-run deadlock reason as
+# cluster/secretstore — see cluster/infra/kustomization.yaml.
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: cert-manager
+  namespace: cert-manager
+spec:
+  interval: 30m
+  chart:
+    spec:
+      chart: cert-manager
+      sourceRef:
+        kind: HelmRepository
+        name: jetstack
+      interval: 30m
+  values:
+    crds:
+      enabled: true
+    # Check DNS-01 TXT propagation against public resolvers rather than
+    # in-cluster CoreDNS, which may not see Cloudflare's records promptly.
+    extraArgs:
+      - --dns01-recursive-nameservers-only
+      - --dns01-recursive-nameservers=1.1.1.1:53,1.0.0.1:53

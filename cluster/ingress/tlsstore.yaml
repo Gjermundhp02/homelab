@@ -1,0 +1,12 @@
+# Makes the wildcard Let's Encrypt cert Traefik's default certificate, so
+# every Ingress served over websecure gets it with no per-Ingress `tls:`
+# block or cert-manager annotation. Traefik only honours a TLSStore named
+# "default".
+apiVersion: traefik.io/v1alpha1
+kind: TLSStore
+metadata:
+  name: default
+  namespace: kube-system
+spec:
+  defaultCertificate:
+    secretName: wildcard-hpedersen-no-tls

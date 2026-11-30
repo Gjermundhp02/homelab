@@ -1,0 +1,17 @@
+# Overrides values of k3s's bundled Traefik chart (v39 / Traefik v3) —
+# k3s's helm-controller merges this into its own "traefik" HelmChart.
+# Redirects all plain-HTTP requests to HTTPS.
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: traefik
+  namespace: kube-system
+spec:
+  valuesContent: |-
+    ports:
+      web:
+        redirections:
+          entryPoint:
+            to: websecure
+            scheme: https
+            permanent: true

@@ -1,0 +1,20 @@
+# Shared Traefik TLS: cert-manager ClusterIssuers, the wildcard
+# *.hpedersen.no certificate, and Traefik's default TLSStore + HTTPS
+# redirect. Depends on secretstore so the Cloudflare token ExternalSecret
+# and cert-manager's CRDs (installed by infra) both exist first.
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: ingress
+  namespace: flux-system
+spec:
+  interval: 10m
+  retryInterval: 2m
+  dependsOn:
+    - name: secretstore
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+  path: ./cluster/ingress
+  prune: true
+  wait: true

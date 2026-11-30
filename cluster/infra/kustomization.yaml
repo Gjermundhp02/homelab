@@ -14,3 +14,6 @@ resources:
   - external-secrets/helmrepository.yaml
   - external-secrets/helmrelease.yaml
   - external-secrets/serviceaccount.yaml
+  - cert-manager/namespace.yaml
+  - cert-manager/helmrepository.yaml
+  - cert-manager/helmrelease.yaml
